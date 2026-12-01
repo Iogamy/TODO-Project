@@ -20,7 +20,7 @@ CREATE TABLE users_lists
     list_id int references todo_lists (id) on delete cascade not null
 );
 
-CRATE TABLE todo_items
+CREATE TABLE todo_items
 (
     id serial not null unique,
     title varchar(255) not null,
