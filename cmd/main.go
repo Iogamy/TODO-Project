@@ -2,12 +2,14 @@ package main
 
 import (
 	"log"
+	"os"
 
 	todo "github.com/Iogamy/TODO-Project"
 	"github.com/Iogamy/TODO-Project/pkg/handler"
 	"github.com/Iogamy/TODO-Project/pkg/repository"
 	"github.com/Iogamy/TODO-Project/pkg/service"
 
+	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 	"github.com/spf13/viper"
 )
@@ -17,13 +19,17 @@ func main() {
 		log.Fatalf("Error initializing configs: %s", err.Error())
 	}
 
+	if err := godotenv.Load(); err != nil {
+		log.Fatalf("Error loading env variables: %s", err.Error())
+	}
+
 	db, err := repository.NewPostgresDB(repository.Config{
-		Host:     "localhost",
-		Port:     "5432",
-		Username: "postgres",
-		Password: "snower123",
-		DBName:   "postgres",
-		SSLMode:  "disable",
+		Host:     viper.GetString("db.host"),
+		Port:     viper.GetString("db.port"),
+		Username: viper.GetString("db.username"),
+		Password: os.Getenv("DB_PASSWORD"),
+		DBName:   viper.GetString("db.dbname"),
+		SSLMode:  viper.GetString("db.sslmode"),
 	})
 	if err != nil {
 		log.Fatalf("Failed to initialize db: %s", err.Error())
