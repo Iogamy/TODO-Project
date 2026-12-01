@@ -8,7 +8,7 @@ import (
 	"github.com/Iogamy/TODO-Project/pkg/repository"
 	"github.com/Iogamy/TODO-Project/pkg/service"
 
-	//_ "github.com/lib/pq"
+	_ "github.com/lib/pq"
 	"github.com/spf13/viper"
 )
 
